@@ -1,7 +1,7 @@
 use Test::More tests => 1;
 
 BEGIN {
-use_ok( 'cluebot' );
+use_ok( 'Cluebot' );
 }
 
-diag( "Testing cluebot $cluebot::VERSION" );
+diag( "Testing cluebot $Cluebot::VERSION" );
