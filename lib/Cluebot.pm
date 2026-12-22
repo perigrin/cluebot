@@ -2,18 +2,15 @@ package Cluebot;
 use Moses;
 our $VERSION = '0.0.1';
 
-server 'irc.freenode.net';
+server 'irc.perl.org';
 nickname 'cluebot';
-channels '#catalyst';
+channels '#mojo';
 
 # you can set message via the command line with --message [msg]
 has message => (
     isa     => 'Str',
     is      => 'rw',
-    default => q[This channel is an empty redirect]
-      . q[ - you need to connect to irc.perl.org #catalyst]
-      . q[ - if you're using mibbit you can do this by selecting 'other']
-      . q[ and then typing irc.perl.org into the text box],
+    default => q[The main #mojo channel is now on irc.freenode.net]
 );
 
 event irc_join => sub {
