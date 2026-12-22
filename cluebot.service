@@ -1,0 +1,16 @@
+# ABOUTME: systemd unit that keeps cluebot running in its container on shin.
+# ABOUTME: Install to /etc/systemd/system/; expects the checkout in ~cluebot/cluebot.
+[Unit]
+Description=cluebot: points #mojo on irc.perl.org at Libera.Chat
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=cluebot
+WorkingDirectory=/home/cluebot/cluebot
+ExecStart=/usr/bin/carton exec perl lib/Cluebot.pm
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
