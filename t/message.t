@@ -4,10 +4,15 @@ use strict;
 use warnings;
 use Test::More;
 use Cluebot;
+use POE;
+
+# Run the empty kernel once so POE does not warn that it never ran;
+# the bot must not start, or it would connect to IRC.
+POE::Kernel->run;
 
 my $bot = Cluebot->new;
 
-like $bot->message, qr/#mojo .* irc\.libera\.chat/x,
+like $bot->message, qr/\#mojo .* irc\.libera\.chat/x,
   'the greeting sends people to #mojo on Libera.Chat';
 
 ok $bot->may_instruct('perigrin!~perigrin@example.org'),
